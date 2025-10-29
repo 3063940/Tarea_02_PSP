@@ -25,7 +25,7 @@ public class Cafeteria {
             Thread.currentThread().interrupt();
         } finally {
             if (microondasID != -1) {
-                System.out.println(" Estudiante: " + idEstudiante + " liberó el microondas: #" + microondasID);
+                System.out.println("Estudiante: " + idEstudiante + " liberó el microondas: #" + microondasID);
             }
             microondas.release();
         }
