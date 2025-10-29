@@ -8,11 +8,11 @@ public class Main {
     public static void main(String[] args) throws InterruptedException {
 
         Cafeteria cafeteria = new Cafeteria();
-        Thread[] hilos = new Thread[8];
+        Thread[] hilos = new Thread[NUM_ESTUDIANTES];
 
         for (int i = 0; i < NUM_ESTUDIANTES; i++) {
             int id = i + 1;
-            hilos[i] = new Thread()
+            hilos[i] = new Thread(new EstudianteRunnable(id, cafeteria), "Estudiante: " + id);
             hilos[i].start();
         }
 
@@ -22,7 +22,7 @@ public class Main {
 
     }
 
-    public class EstudianteRunnable implements Runnable{
+    public static class EstudianteRunnable implements Runnable{
 
         private final int id;
         private final Cafeteria cafeteria;
