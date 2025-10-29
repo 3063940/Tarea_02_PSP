@@ -3,10 +3,10 @@ import java.util.concurrent.Semaphore;
 
 /**
  * Tarea RA2: Concurrencia en Java Cafetería con Microondas Compartidos
- *
+ * <p>
  * Sincronización con @Semaphore (la opción a de la tarea)
  * Creo los hilos 1 a 1 con Thread y la clase interna, opción 1.
- *
+ * <p>
  * He incluido una variable estática, NUM_ESTUDIANTES, porque no cambia.
  * Instancio una nueva Cafeteria, generando los 8 hilos con la variable y espera a que todos terminen (con h.join())
  *
@@ -41,13 +41,13 @@ public class Main {
      * Cada instancia tiene un id y la Cafeteria.
      */
 
-    public static class EstudianteRunnable implements Runnable{
+    public static class EstudianteRunnable implements Runnable {
 
         private final int id;
         private final Cafeteria cafeteria;
 
         public EstudianteRunnable(int id, Cafeteria cafeteria) {
-            this.id =id;
+            this.id = id;
             this.cafeteria = cafeteria;
         }
 
