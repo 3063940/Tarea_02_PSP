@@ -6,26 +6,26 @@ public class Cafeteria {
     private static final Semaphore microondas = new Semaphore(3, true);
     private static final Random random = new Random();
 
-    public void usarMicroondas(int id) {
+    public void usarMicroondas(int idEstudiante) {
         int microondasID = -1;
 
         try {
-            System.out.println("Estudiante: " + id + " esperando microondas.");
+            System.out.println("Estudiante: " + idEstudiante + " esperando microondas.");
             microondas.acquire();
 
             microondasID = asignarID();
-            System.out.println("Estudiante: " + id + " tiene el microondas: #" + microondasID);
-            System.out.println("Estudiante: " + id + " usa el microondas: #" + microondasID);
+            System.out.println("Estudiante: " + idEstudiante + " tiene el microondas: #" + microondasID);
+            System.out.println("Estudiante: " + idEstudiante + " usa el microondas: #" + microondasID);
 
             int tiempo = 1000 + random.nextInt(4000);
             Thread.sleep(tiempo);
 
-            System.out.println("Estudiante: " + id + " terminó con el microondas: #" + microondasID);
+            System.out.println("Estudiante: " + idEstudiante + " terminó con el microondas: #" + microondasID);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } finally {
             if (microondasID != -1) {
-                System.out.println(" Estudiante: " + id + " liberó el microondas: #" + microondasID);
+                System.out.println(" Estudiante: " + idEstudiante + " liberó el microondas: #" + microondasID);
             }
             microondas.release();
         }
